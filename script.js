@@ -68,8 +68,8 @@ function loadTrack(index) {
     trackTitle.innerText = track.title;
     trackArtist.innerText = track.artist;
     
-    // Use the local Node.js proxy to bypass all browser tracking/CORS blocks
-    audioPlayer.src = `/stream?id=${track.driveId}`;
+    // Construct the streaming URL for GitHub Pages (using docs.google.com) with cache buster
+    audioPlayer.src = `https://docs.google.com/uc?export=download&id=${track.driveId}&t=${Date.now()}`;
     audioPlayer.load();
     
     renderPlaylist(); // Update active class
